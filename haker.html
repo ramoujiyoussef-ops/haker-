@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Security Alert</title>
+<style>
+html,body{
+  margin:0;
+  padding:0;
+  background:black;
+  color:#00ff66;
+  font-family:monospace;
+  overflow:hidden;
+}
+canvas{
+  position:fixed;
+  inset:0;
+}
+.box{
+  position:relative;
+  z-index:2;
+  padding:20px;
+  max-width:700px;
+}
+.warning{
+  color:#ff4444;
+  font-size:18px;
+  margin-bottom:10px;
+}
+.log{
+  font-size:14px;
+  white-space:pre-line;
+}
+.countdown{
+  font-size:22px;
+  margin-top:15px;
+  color:#ffaa00;
+}
+.reveal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:black;
+  color:#00ff66;
+  z-index:5;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-size:32px;
+}
+.reveal span{
+  display:block;
+  margin-top:15px;
+  font-size:18px;
+  color:#9cffc7;
+}
+</style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="box">
+  <div class="warning">⚠ SECURITY BREACH DETECTED</div>
+  <div class="log" id="log"></div>
+  <div class="countdown" id="timer"></div>
+</div>
+
+<div class="reveal" id="reveal">
+  😂 راه غير مقلب  
+  <span>ماكاين لا اختراق لا معلومات تسرّبات</span>
+</div>
+
+<script>
+// MATRIX EFFECT
+const c = document.getElementById("matrix");
+const ctx = c.getContext("2d");
+c.width = innerWidth;
+c.height = innerHeight;
+const letters = "01";
+const font = 14;
+const cols = c.width / font;
+const drops = Array.from({length: cols}).fill(1);
+
+function drawMatrix(){
+  ctx.fillStyle="rgba(0,0,0,0.05)";
+  ctx.fillRect(0,0,c.width,c.height);
+  ctx.fillStyle="#00ff66";
+  ctx.font=font+"px monospace";
+  for(let i=0;i<drops.length;i++){
+    const t = letters[Math.floor(Math.random()*letters.length)];
+    ctx.fillText(t,i*font,drops[i]*font);
+    if(drops[i]*font>c.height && Math.random()>0.975) drops[i]=0;
+    drops[i]++;
+  }
+}
+setInterval(drawMatrix,33);
+
+// FAKE LOGS
+const logs = [
+  "Connecting to remote node...",
+  "Unauthorized session detected",
+  "IP address: XXX.XXX.XX.XX",
+  "Accessing device files...",
+  "Syncing data packages...",
+  "Encrypting session...",
+  "!! DATA TRANSFER IN PROGRESS !!"
+];
+
+let i=0;
+const logBox=document.getElementById("log");
+const timer=document.getElementById("timer");
+let count=5;
+
+const logInt=setInterval(()=>{
+  if(i<logs.length){
+    logBox.textContent+=logs[i]+"\n";
+    i++;
+  }else{
+    clearInterval(logInt);
+    const cd=setInterval(()=>{
+      timer.textContent="System lock in: "+count+"s";
+      count--;
+      if(count<0){
+        clearInterval(cd);
+        document.getElementById("reveal").style.display="flex";
+      }
+    },1000);
+  }
+},700);
+</script>
+
+</body>
+</html>
